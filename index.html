@@ -5,15 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>I Love You.</title>
+<meta name="theme-color" content="#100b1c">
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
@@ -33,12 +30,7 @@ header {
     z-index: 10;
     padding: 35px 15px 25px;
     text-align: center;
-    background: linear-gradient(
-        to bottom,
-        rgba(16,11,28,.98),
-        rgba(16,11,28,.85),
-        transparent
-    );
+    background: linear-gradient(to bottom, #100b1cf5, #100b1cdd, transparent);
     backdrop-filter: blur(14px);
 }
 
@@ -50,7 +42,6 @@ h1 {
     background: linear-gradient(100deg, #fff, #ff83b5, #c9a5ff);
     -webkit-background-clip: text;
     color: transparent;
-    text-shadow: 0 10px 35px rgba(255,100,170,.12);
 }
 
 .subtitle {
@@ -67,23 +58,22 @@ h1 {
 }
 
 .message {
-    min-height: 105px;
+    min-height: 125px;
     margin: 14px 0;
     padding: 25px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 10px;
     position: relative;
     border-radius: 22px;
     border: 1px solid rgba(255,255,255,.1);
-    background: linear-gradient(
-        120deg,
-        rgba(255,255,255,.075),
-        rgba(255,255,255,.025)
-    );
+    background: linear-gradient(120deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
     box-shadow: 0 12px 35px rgba(0,0,0,.15);
     animation: appear .5s ease both;
     transition: .25s ease;
+    text-align: center;
 }
 
 .message:hover {
@@ -95,27 +85,29 @@ h1 {
 .message::before {
     content: "♥";
     position: absolute;
-    left: 22px;
+    top: 15px;
+    left: 18px;
     color: rgba(255,130,190,.4);
 }
 
-.message span {
-    font-size: clamp(20px, 4vw, 27px);
-    font-weight: 750;
+.title {
+    font-size: clamp(21px, 4vw, 28px);
+    font-weight: 800;
     letter-spacing: -1px;
-    text-align: center;
     background: linear-gradient(90deg, #fff, #ff9fc7, #d3baff);
     -webkit-background-clip: text;
     color: transparent;
 }
 
-.message:nth-child(3n) {
-    transform: translateX(8px);
+.description {
+    max-width: 550px;
+    color: #d5c4df;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
-.message:nth-child(4n) {
-    transform: translateX(-8px);
-}
+.message:nth-child(3n) { transform: translateX(8px); }
+.message:nth-child(4n) { transform: translateX(-8px); }
 
 #loader {
     padding: 30px;
@@ -133,17 +125,17 @@ h1 {
 }
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; }
 }
 
 @keyframes pulse {
     50% { transform: scale(1.3); }
+}
+
+@media (max-width: 600px) {
+    .message { padding: 25px 18px; }
+    .description { font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -173,6 +165,40 @@ h1 {
 <script>
 const messages = document.getElementById("messages");
 
+const littleMessages = [
+    "You make ordinary days feel magical ✨",
+    "You're my favourite notification 💗",
+    "The world feels brighter with you in it ☀️",
+    "Never forget how special you are 🥹",
+    "You deserve all the happiness in the universe 🌎",
+    "You're a little piece of sunshine 🌻",
+    "If I could choose again, I'd still choose you 💞",
+    "You make my heart feel at home 🏡",
+    "You're more precious than all the stars ⭐",
+    "I hope you smile today. You deserve it 😊",
+    "You make everything a little more beautiful 🌷",
+    "Sending you the biggest virtual hug 🫂",
+    "You're someone's favourite person. Always remember that 💕",
+    "Even the moon gets jealous of your glow 🌙",
+    "You make life feel like a dream ☁️",
+    "Here's a reminder that you're appreciated 💌",
+    "One little message, an infinite amount of love 💖",
+    "You're sunshine on a cloudy day 🌈",
+    "I hope life is gentle with you 🦋",
+    "You are a reason to smile today ❤️",
+    "Keep being your wonderful self 🌸",
+    "You make the stars look less special ✨",
+    "A thousand hearts wouldn't be enough 💗",
+    "You deserve the softest, happiest days 🧸",
+    "Just in case nobody told you today: you're amazing 🥰",
+    "My favourite kind of magic is you 🪄",
+    "May your days be full of little miracles 🍀",
+    "You make the universe feel less lonely 🌌",
+    "A reminder: you're loved more than you know 💝",
+    "You are one of life's sweetest surprises 🍓"
+];
+
+let index = 0;
 let loading = false;
 
 function addMessages(amount = 24) {
@@ -182,11 +208,19 @@ function addMessages(amount = 24) {
         const card = document.createElement("div");
         card.className = "message";
 
-        const text = document.createElement("span");
-        text.textContent = "I Love You.";
+        const title = document.createElement("div");
+        title.className = "title";
+        title.textContent = "I Love You.";
 
-        card.appendChild(text);
+        const description = document.createElement("div");
+        description.className = "description";
+        description.textContent = littleMessages[index % littleMessages.length];
+
+        card.appendChild(title);
+        card.appendChild(description);
         fragment.appendChild(card);
+
+        index++;
     }
 
     messages.appendChild(fragment);
@@ -209,14 +243,9 @@ function checkScroll() {
     }
 }
 
-// Initial messages
 addMessages(36);
 
-// Load more as the user scrolls
-window.addEventListener("scroll", checkScroll, {
-    passive: true
-});
-
+window.addEventListener("scroll", checkScroll, { passive: true });
 window.addEventListener("resize", checkScroll);
 </script>
 
